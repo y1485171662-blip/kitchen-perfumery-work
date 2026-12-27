@@ -1,15 +1,34 @@
-// Kitchen Perfumery: An Inspired-by Black Opium Recipe (Node 22, standard library only).
-// Writes entry text to entry.txt in MAKEFUN_OUTPUT_DIR (default /output).
-import { mkdirSync, writeFileSync } from 'node:fs';
-import { join } from 'node:path';
+// Kitchen Perfumery: an inspired-by Black Opium recipe, from the pantry.
+// A home scent study, not the original fragrance and not for skin use
+// until patch-tested; keep away from flames and children.
 
-const line = "Midnight Roast, 10g concentrate: black coffee absolute 3.0g, vanilla absolute 2.6g, patchouli 1.2g, cedarwood 1.0g, jasmine absolute 0.8g, orange blossom 0.6g, pear accord 0.5g, pink pepper 0.3g. Warm the patchouli and cedar in a glass vial, stir in coffee, then vanilla until it turns dark and syrupy; add jasmine, orange blossom, pear and pink pepper last so the top stays bright. Rest 48 hours, shake daily, then dilute 2g in 8g perfumer's alcohol. Macerate 2 weeks in the dark, cure 1 more week before wearing. Patch-test diluted on the inner elbow for 24 hours; do not use undiluted, on broken skin, or near eyes. The coffee stays bitter against the vanilla: deep gourmand, never a sweet latte.";
+const entry = `MIDNIGHT PANTRY — inspired by Black Opium
 
-if (line.length < 1 || line.length > 1000) {
-  throw new Error(`entry must be 1 to 1000 characters (got ${line.length})`);
+Coffee-dark warmth, white flowers, vanilla underneath.
+
+For a 10 ml roller:
+- 6 ml jojoba oil
+- 12 drops coffee absolute or coffee-infused oil
+- 8 drops oil-soluble vanilla, diluted
+- 4 drops jasmine absolute, diluted
+- 3 drops orange blossom absolute, diluted
+- 2 drops pink pepper oil
+- 2 drops cedarwood oil
+- 1 drop patchouli oil
+
+Method:
+1. Add darkest first: patchouli, cedar, coffee, vanilla.
+2. Add jasmine and orange blossom; pink pepper last, for sparkle.
+3. Top with jojoba, cap, roll between your palms for a minute.
+4. Rest 48 hours somewhere dark. Sniff: coffee first, flowers in the
+   middle, vanilla-wood at the end. Too sweet? One more drop of cedar.
+   Too flat? One more of pink pepper. Change one thing, write it down.
+
+Patch-test before wearing; spice can irritate. A kitchen homage, not a
+copy — tune it until midnight smells like your own house.`;
+
+if (entry.length > 1000) {
+  throw new Error(`entry too long: ${entry.length} characters`);
 }
-const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
-mkdirSync(out, { recursive: true });
-writeFileSync(join(out, 'entry.txt'), line + '\n');
-console.log(`${line.length}/1000 characters`);
-console.log(line);
+
+console.log(entry);
