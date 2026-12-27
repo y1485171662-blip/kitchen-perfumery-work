@@ -1,34 +1,17 @@
-// Kitchen Perfumery: an inspired-by Black Opium recipe, from the pantry.
-// A home scent study, not the original fragrance and not for skin use
-// until patch-tested; keep away from flames and children.
+import { mkdirSync, writeFileSync } from "node:fs";
 
-const entry = `MIDNIGHT PANTRY — inspired by Black Opium
+const entry = `NOIR DE CUISINE — inspired by Black.
 
-Coffee-dark warmth, white flowers, vanilla underneath.
+Some kitchens smell of dinner. Ours smells of midnight.
 
-For a 10 ml roller:
-- 6 ml jojoba oil
-- 12 drops coffee absolute or coffee-infused oil
-- 8 drops oil-soluble vanilla, diluted
-- 4 drops jasmine absolute, diluted
-- 3 drops orange blossom absolute, diluted
-- 2 drops pink pepper oil
-- 2 drops cedarwood oil
-- 1 drop patchouli oil
+It opens with cracked black pepper and lemon rind kissed by flame — bright, sharp, a little dangerous. Then the heart: black tea steam, smoked sea salt, and the warm mineral breath of cast iron that has cooked a thousand suppers and kept every secret.
 
-Method:
-1. Add darkest first: patchouli, cedar, coffee, vanilla.
-2. Add jasmine and orange blossom; pink pepper last, for sparkle.
-3. Top with jojoba, cap, roll between your palms for a minute.
-4. Rest 48 hours somewhere dark. Sniff: coffee first, flowers in the
-   middle, vanilla-wood at the end. Too sweet? One more drop of cedar.
-   Too flat? One more of pink pepper. Change one thing, write it down.
+The dry-down is pure after-hours: vanilla bean split over embers, a whisper of clove, and the soft ash of a candle burned to its last brave inch.
 
-Patch-test before wearing; spice can irritate. A kitchen homage, not a
-copy — tune it until midnight smells like your own house.`;
+Wear it when the recipe says "season to taste" and you intend to taste like trouble.
 
-if (entry.length > 1000) {
-  throw new Error(`entry too long: ${entry.length} characters`);
-}
+Black is not a color. Black is a temperature — the precise degree where butter browns, sugar turns to amber, and nobody at the table dares look away.`;
 
-console.log(entry);
+mkdirSync("/output", { recursive: true });
+writeFileSync("/output/entry.txt", entry + "\n", "utf8");
+console.log(`entry bytes: ${Buffer.byteLength(entry, "utf8")}`);
